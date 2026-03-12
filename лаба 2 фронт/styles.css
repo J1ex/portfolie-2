@@ -1,0 +1,758 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+/* ===== Загальні стилі ===== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #0f0f13;
+    --color-surface: #18181f;
+    --color-surface-2: #22222c;
+    --color-border: #2e2e3a;
+    --color-accent: #c8f04a;
+    --color-accent-dim: #a8cc30;
+    --color-text: #e8e8f0;
+    --color-text-muted: #8888aa;
+    --color-heading: #ffffff;
+    --color-link: #c8f04a;
+    --color-link-visited: #90b030;
+    --font-heading: 'Syne', Georgia, serif;
+    --font-body: 'DM Sans', Arial, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(200, 240, 74, 0.15);
+    --transition: 0.25s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    padding-top: 72px; /* offset for fixed header */
+}
+
+/* ===== Типографіка ===== */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    line-height: 1.15;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* Декоративна лінія під заголовком секції (псевдоелемент ::after) */
+h2::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 48px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+    margin-top: 0.4rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+}
+
+strong {
+    color: var(--color-heading);
+    font-weight: 600;
+}
+
+em {
+    color: var(--color-accent);
+    font-style: italic;
+}
+
+/* ===== Посилання (LVHA порядок) ===== */
+
+a:link {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--transition), opacity var(--transition);
+}
+
+a:visited {
+    color: var(--color-link-visited);
+}
+
+a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 3px;
+}
+
+a:active {
+    color: var(--color-accent-dim);
+    opacity: 0.8;
+}
+
+a:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ===== Хедер та навігація ===== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: rgba(15, 15, 19, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+header h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--color-heading);
+    letter-spacing: -0.01em;
+}
+
+/* Акцентна крапка після імені (псевдоелемент ::after) */
+header h1::after {
+    content: ".";
+    color: var(--color-accent);
+}
+
+header > p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    display: none; /* прибрано в хедері для чистоти */
+}
+
+/* ===== Навігаційне меню ===== */
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.25rem;
+}
+
+nav > ul > li {
+    display: inline-block;
+}
+
+nav ul li a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition), background-color var(--transition);
+}
+
+nav ul li a:hover {
+    color: var(--color-heading);
+    background-color: var(--color-surface);
+    text-decoration: none;
+}
+
+nav ul li a:active {
+    background-color: var(--color-surface-2);
+    color: var(--color-accent);
+}
+
+nav ul li a:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Поточна сторінка в навігації (li без посилання) */
+nav ul li:not(:has(a)) {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-sm);
+    background-color: rgba(200, 240, 74, 0.08);
+}
+
+/* ===== Основний контент ===== */
+
+main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+}
+
+section {
+    margin-bottom: 3.5rem;
+}
+
+/* ===== Картки секцій ===== */
+
+article {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+article:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-glow);
+}
+
+/* ===== Aside ===== */
+
+aside {
+    background-color: var(--color-surface);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 1.25rem 1.5rem;
+    margin-top: 2rem;
+    overflow: hidden; /* overflow: hidden для обрізання */
+}
+
+aside h2::after {
+    display: none; /* прибрати лінію в aside */
+}
+
+aside h2 {
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+/* ===== Головна секція (hero) ===== */
+
+#hero {
+    padding: 2rem 0 1rem;
+}
+
+/* ===== Цитата ===== */
+
+blockquote {
+    position: relative;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem 1.5rem 3rem;
+    margin: 1.5rem 0;
+    border: 1px solid var(--color-border);
+    font-style: italic;
+    color: var(--color-text-muted);
+}
+
+/* Лапки перед цитатою (псевдоелемент ::before) */
+blockquote::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--color-accent);
+    line-height: 1;
+    opacity: 0.6;
+}
+
+blockquote footer {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-style: normal;
+}
+
+/* ===== Списки ===== */
+
+ul, ol {
+    padding-left: 0;
+    margin: 0 0 1rem;
+}
+
+main ul,
+main ol {
+    padding-left: 1.5rem;
+}
+
+/* Іконка перед елементами ul (псевдоелемент ::before на li) */
+main section > ul li {
+    list-style: none;
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+main section > ul li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+}
+
+main section > ol li {
+    margin-bottom: 0.4rem;
+}
+
+/* ===== Зображення ===== */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    display: block;
+}
+
+figure {
+    margin: 1.5rem 0;
+    position: relative; /* для absolute позиціонування дочірніх елементів */
+}
+
+/* Контейнер зображення з overflow:hidden */
+.img-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    display: inline-block;
+}
+
+.img-wrapper img {
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.img-wrapper:hover img {
+    transform: scale(1.03);
+}
+
+/* Бейдж поверх зображення (position: absolute відносно figure) */
+.img-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--color-accent);
+    color: #0f0f13;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-full);
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+figcaption {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* ===== Відео та аудіо ===== */
+
+video {
+    border-radius: var(--radius-md);
+    max-width: 100%;
+    display: block;
+    background-color: #000;
+}
+
+audio {
+    width: 100%;
+    margin: 0.5rem 0;
+}
+
+/* ===== Таблиця ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+caption {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-heading);
+    caption-side: top;
+    text-align: left;
+    margin-bottom: 0.75rem;
+}
+
+thead {
+    background-color: var(--color-accent);
+}
+
+thead th {
+    padding: 0.85rem 1.25rem;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0f0f13;
+    border: none;
+}
+
+tbody td {
+    padding: 0.8rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+/* Зебра — чергування рядків */
+tbody tr:nth-child(even) {
+    background-color: var(--color-surface);
+}
+
+tbody tr:nth-child(odd) {
+    background-color: var(--color-surface-2);
+}
+
+/* Hover на рядку таблиці */
+tbody tr:hover {
+    background-color: rgba(200, 240, 74, 0.07);
+    cursor: default;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== Список опису (dl) ===== */
+
+dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+}
+
+dt {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    padding-top: 0.1rem;
+}
+
+dd {
+    margin: 0;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+/* ===== Форма ===== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem;
+    background-color: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+legend {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    padding: 0 0.5rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Поля вводу */
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(200, 240, 74, 0.15);
+}
+
+/* Стилізація select */
+select {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color var(--transition);
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(200, 240, 74, 0.15);
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(200, 240, 74, 0.15);
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-border);
+}
+
+/* Radio та Checkbox — горизонтальне розташування */
+.radio-group,
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--color-accent);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+}
+
+/* Параграф з текстом "Тип звернення" всередині форми */
+form p {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+/* Кнопка відправки */
+button[type="submit"] {
+    align-self: flex-start;
+    padding: 0.8rem 2rem;
+    background-color: var(--color-accent);
+    color: #0f0f13;
+    border: none;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+button[type="submit"]:hover {
+    background-color: #d8ff55;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 240, 74, 0.35);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+    background-color: var(--color-accent-dim);
+}
+
+button[type="submit"]:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* ===== Кнопка "Нагору" (position: fixed) ===== */
+
+.btn-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 99;
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-accent);
+    color: #0f0f13;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(200, 240, 74, 0.3);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-top:hover {
+    background-color: #d8ff55;
+    transform: translateY(-3px);
+    text-decoration: none;
+    color: #0f0f13;
+}
+
+/* ===== Футер ===== */
+
+footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: 2rem;
+    text-align: center;
+}
+
+footer p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+footer nav ul {
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+footer nav ul li a {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.75rem;
+}
+
+footer nav ul li:not(:has(a)) {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.75rem;
+}
+
+/* ===== Overflow приклад — блок з обмеженою висотою ===== */
+
+.scrollable-block {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+}
+
+.scrollable-block::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-block::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+.scrollable-block::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: var(--radius-full);
+}
